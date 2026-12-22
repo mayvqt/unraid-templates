@@ -1,0 +1,19 @@
+# Restart the Caddy container after changing this file.
+
+# Test page: http://YOUR-UNRAID-IP
+# Delete this block once your first site works.
+:80 {
+	respond "Caddy is running"
+}
+
+# One block per site. Remove the # signs, then change the domain, IP and port.
+#watch.example.com {
+#	reverse_proxy 192.168.1.10:8096
+#}
+
+# A plain website, with its files in appdata/caddy/sites/mysite
+#www.example.com {
+#	root * /srv/mysite
+#	encode zstd gzip
+#	file_server
+#}

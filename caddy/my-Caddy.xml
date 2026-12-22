@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Caddy</Name>
+  <Repository>caddy</Repository>
+  <Registry>https://hub.docker.com/_/caddy</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://caddy.community/</Support>
+  <Project>https://caddyserver.com/</Project>
+  <Overview>Caddy web server and reverse proxy with automatic HTTPS. Edit appdata/caddy/conf/Caddyfile, then restart the container.</Overview>
+  <Category>Network:Web</Category>
+  <Icon>https://raw.githubusercontent.com/caddyserver/website/master/src/resources/images/icon-transparent.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <Requires>Ports 80 and 443 must be free on Unraid and forwarded from the router.</Requires>
+  <Config Name="HTTP" Target="80" Default="80" Mode="tcp" Description="HTTP and certificate checks" Type="Port" Display="always" Required="true" Mask="false">80</Config>
+  <Config Name="HTTPS" Target="443" Default="443" Mode="tcp" Description="HTTPS" Type="Port" Display="always" Required="true" Mask="false">443</Config>
+  <Config Name="HTTP/3" Target="443" Default="443" Mode="udp" Description="Optional HTTP/3" Type="Port" Display="always" Required="false" Mask="false">443</Config>
+  <Config Name="Caddyfile folder" Target="/etc/caddy" Default="/mnt/user/appdata/caddy/conf" Mode="ro" Description="Folder that holds the Caddyfile" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/caddy/conf</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/caddy/data" Mode="rw" Description="Certificates, keep these" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/caddy/data</Config>
+  <Config Name="Runtime config" Target="/config" Default="/mnt/user/appdata/caddy/runtime" Mode="rw" Description="Written by Caddy itself" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/caddy/runtime</Config>
+  <Config Name="Static sites" Target="/srv" Default="/mnt/user/appdata/caddy/sites" Mode="ro" Description="Website files, one folder per site" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/caddy/sites</Config>
+</Container>
