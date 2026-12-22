@@ -48,34 +48,39 @@ Files for plain websites go in `/mnt/user/appdata/caddy/sites`, which Caddy sees
 Only needed if your DNS records are proxied (orange cloud).
 
 - Set **SSL/TLS** to **Full (strict)**. "Flexible" causes an endless redirect.
-- Apps see Cloudflare's address instead of the visitor's. To fix that, put this at
-  the very top of the Caddyfile:
-
-  ```
-  {
-  	servers {
-  		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
-  		client_ip_headers CF-Connecting-IP
-  	}
-  }
-
-  (real_ip) {
-  	header_up X-Real-IP {client_ip}
-  	header_up X-Forwarded-For {client_ip}
-  }
-  ```
-
-  Then use it in each site:
-
-  ```
-  watch.example.com {
-  	reverse_proxy 192.168.1.10:8096 {
-  		import real_ip
-  	}
-  }
-  ```
+- Apps see Cloudflare's address instead of the visitor's. The
+  [full example](#full-example) fixes that.
 
 ## Updating
 
 **Docker > Check for Updates**, then **Update All**. Your Caddyfile, certificates and
 sites are kept.
+
+## Full example
+
+A complete Caddyfile with one site, which passes the visitor's real IP to the app. It
+works with or without Cloudflare's proxy. Replace everything in your Caddyfile with
+it, then change the domain, IP and port.
+
+```
+{
+	servers {
+		# Only Cloudflare's own addresses may say who the visitor is.
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		client_ip_headers CF-Connecting-IP
+	}
+}
+
+(real_ip) {
+	header_up X-Real-IP {client_ip}
+	header_up X-Forwarded-For {client_ip}
+}
+
+watch.example.com {
+	reverse_proxy 192.168.1.10:8096 {
+		import real_ip
+	}
+}
+```
+
+For more sites, copy the last block.
